@@ -1,0 +1,25 @@
+{
+  "name": "Detective Murdering Game (Next.js / Vercel + Hono / AWS Lambda)",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "amazonwebservices.aws-toolkit-vscode",
+        "mkxml.vscode-filesize",
+        "eamodio.gitlens",
+        "oderwat.indent-rainbow",
+        "christian-kohler.path-intellisense",
+        "FanaticPythoner.better-todo-tree",
+        "kirozen.wordcounter",
+        "mechatroner.rainbow-csv",
+        "redhat.vscode-xml",
+        "anthropic.claude-code"
+      ]
+    }
+  }
+}

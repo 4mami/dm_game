@@ -1,0 +1,33 @@
+services:
+  # frontend(Next.js / Vercel)と backend(Hono / AWS Lambda)の共通開発コンテナ。
+  dev:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      args:
+        - USERID=${USERID}
+        - GROUPID=${GROUPID}
+        - USERNAME=${USERNAME}
+    tty: true
+    stdin_open: true
+    command: sleep infinity
+    volumes:
+      - .:/workspace
+      - ~/.claude.json:/home/${USERNAME}/.claude.json
+      - claude:/home/${USERNAME}/.claude
+      # AWS CLI / CDK の認証情報を down/up をまたいで保持する。
+      - aws:/home/${USERNAME}/.aws
+      # Vercel CLI のログイン情報を down/up をまたいで保持する。
+      - vercel:/home/${USERNAME}/.local/share/com.vercel.cli
+      # GitHub CLI のログイン情報を down/up をまたいで保持する。
+      - gh:/home/${USERNAME}/.config/gh
+    # LAN 上の他の端末から開発サーバーに届かないよう、ループバックにだけ公開する。
+    ports:
+      - '127.0.0.1:3000:3000' # frontend(Next.js)
+      - '127.0.0.1:3001:3001' # backend(Hono)
+
+volumes:
+  claude:
+  aws:
+  vercel:
+  gh:
