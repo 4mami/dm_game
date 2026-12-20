@@ -85,6 +85,18 @@
   - Vercel の関数が Lambda の応答を待つ時間は Provisioned Memory の枠も消費する(4 章)。
 - **呼び出し回数を減らす案(未決):** 間隔を長めにとる、タブが非表示のときは止める、夜フェーズなど発言できない時間は止める、新着が無いときは間隔を延ばす。
 
+## 9. 途中で来なくなったプレイヤーの扱い(類似サービスの調査、2026-12-20)
+
+ゲーム仕様の未決事項(`docs/about-game.md`)を決めるための調査。各サービスのヘルプやルールページに書かれている範囲の事実。
+
+- **人狼ジャッジメント(公式ヘルプ、日付なし):** 昼の話し合いで発言がなかったプレイヤーは、夕方の投票の後に「突然死」する。突然死するとポイントはもらえない。一度も会話しない、途中退席は、理由(居眠り、通信障害、バッテリー切れなど)を問わず禁止行為で、複数回確認されると全国対戦への入室が規制され、頻繁ならアカウント停止。判定の時間基準は記載なし。
+- **WOLF MANSION(個人運営のルールページ、日付なし):** 村の設定で突然死を有効にした場合、日付の更新時点で投票していなかった生存者が突然死する。発言の有無は条件に含まれない。突然死したプレイヤーは以後ほかの村に入れなくなる(やむを得ない事情なら解除)。ゲーム開始前に 24 時間ログインがない参加者は、自動で村を去る。
+- **長期人狼サーバー(物語系)一般:** ゲーム内の 1 日を 24・48・72 時間から選べるサーバーが多く、突然死の有無を村の設定で選べるものがある(サーバー一覧ページは文字化けで詳細は未確認)。
+- **Wolfy(運営のヘルプセンター、2021-07-11 更新):** 無操作が 4 分を超えると確認メッセージが出て、1 分以内に応答しないとゲームから除外され、役職が全員に公開される。ランク戦では自動で 1 時間の利用停止。
+- **Wolvesville(開発ブログ、2026-07-02):** 大統領役が離脱・放置した場合、その場で死亡させず、非アクティブなプレイヤーとしてゲームに残すよう変更した。通常の離脱ペナルティは引き続き適用される(内容は記載なし)。
+- **Town of Salem:** 公式の規定は見つからなかった。コミュニティの投稿(2015〜2019 年)では、生存中の離脱は「ゲームを投げる行為」として通報対象で、繰り返すと一時的に参加できなくなる、とされている(未検証)。
+- **まとめ:** 主流は「一定期間、発言または投票をしないと自動で死亡させる(突然死)」と「アカウントに参加制限をかける」の組み合わせ。今回読めた範囲では、放置や離脱を理由にランクのポイントを減らす例は見つからなかった。
+
 ## 未検証の項目
 
 - Lambda 無料枠に期限が無いこと(料金ページに明記なし)。
@@ -98,4 +110,5 @@
 - Vercel: [Pricing](https://vercel.com/pricing) / [Hobby Plan](https://vercel.com/docs/plans/hobby) / [Limits](https://vercel.com/docs/limits) / [Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) / [Terms of Service](https://vercel.com/legal/terms) / [Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) / [CDN pricing and usage](https://vercel.com/docs/manage-cdn-usage) / [Functions usage and pricing](https://vercel.com/docs/functions/usage-and-pricing) / [Backend egress (Academy)](https://vercel.com/academy/optimize-your-vercel-account/backend-egress)
 - Bref: [Laravel getting started](https://bref.sh/docs/laravel/getting-started) / [Setup](https://bref.sh/docs/setup) / [Serverless costs](https://bref.sh/docs/serverless-costs) / [Database](https://bref.sh/docs/environment/database)
 - Node.js: [Previous releases](https://nodejs.org/en/about/previous-releases) / [Docker Hub node](https://hub.docker.com/_/node)
+- 類似サービス(途中で来なくなったプレイヤーの扱い): [人狼ジャッジメント 禁止行為](https://help.sorairo.jp/werewolf-judgment/05.html) / [人狼ジャッジメント よくある質問](https://help.sorairo.jp/werewolf-judment/04.html) / [WOLF MANSION ルール](https://wolfort.net/wolf-mansion/rule) / [長期人狼サーバー一覧](http://rabbit.chips.jp/rabbit/index.php?gphplog=bbs1) / [Wolfy Inactivity in game](https://help.wolfy.net/en/article/inactivity-in-game-1af3a50/) / [Wolvesville development blog](https://blog.wolvesville.com/page3/) / [Town of Salem Steam 討論: Leaving penalty](https://steamcommunity.com/app/334230/discussions/0/1499000547493209913/)
 - Dev Container: [Connect to multiple containers](https://code.visualstudio.com/remote/advancedcontainers/connect-multiple-containers) / [Create a Dev Container](https://code.visualstudio.com/docs/devcontainers/create-dev-container) / [containers.dev templates](https://containers.dev/templates) / [STORES Product Blog](https://product.st.inc/entry/2024/12/27/133252) / [アドグローブブログ](https://blog.adglobe.co.jp/entry/2025/05/23/100000) / [Qiita](https://qiita.com/re_2osushi8888/items/e9df614f7b5182ae284d) / [DEV Community (Martin Pi)](https://dev.to/martin_pi/devcontainers-big-and-bold-or-small-and-smart-1i61)
