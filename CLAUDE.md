@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 フロントエンド(Next.js / TypeScript)を **Vercel**、バックエンド(Hono / Node.js / TypeScript)を **AWS Lambda** にデプロイする Web アプリ。
 
-作るのは「探偵殺人ゲーム」。ゲームの説明は `docs/about-game.md` に書いてある
+作るのは「探偵殺人ゲーム」。ゲームの説明は `docs/about-game.md`、ゲームに直接関係しないアプリの仕様は `docs/about-app.md` に書いてある
 
 **大前提: ずっと無料で運用する。** 構成・サービス選定はすべてこの前提で判断する。採用・不採用の理由と、根拠にした料金・無料枠の調査結果(日付・出典つき)は `docs/decisions.md` を参照。料金体系は変わりやすいため、課金に関わる判断の前には公式ページで再照合すること。
 
