@@ -1,1 +1,4 @@
 .env
+
+# ゲームの世界観(Git 管理外)
+/docs/about-game-world.md
