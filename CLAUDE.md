@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 現状
 
 - 整備済み: Dev Container(開発用コンテナ 1 つ)。
+- 整備済み: ドキュメント更新の確認用 Stop フック(`.claude/settings.json`、`.claude/hooks/check-docs.sh`)。差し戻されたら、更新が要るかを判断し、要らなければそう伝えて終える。
 - `cfn/`: CloudFormation テンプレートの置き場所。現状はダミーテンプレートのみ。
 - 確認済み(2026-12-20): Docker イメージのビルドと Dev Container の起動。
 - 未作成: `frontend/`(Next.js)と `backend/`(Hono)のアプリ本体。中身は `.gitignore` のみ。
@@ -52,5 +53,4 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **日本語で書く:** コメント、コミットメッセージ、ドキュメントは日本語。ロケールは `ja_JP.UTF-8`。
 - **コミットメッセージ:** 先頭に `[feat]` / `[fix]` などの種別を付ける(移行元リポジトリの慣習)。
-- **ドキュメントの追従:** コードや設定を変更したら、作業を終える前に、関連するドキュメント(このファイル、`README.md`、`docs/`)に更新が必要かを確認し、必要なものは同じ変更の中で更新する。特にこのファイルの「現状」「次のタスク」「未決事項」は、作業の結果に合わせて書き換える。更新が不要なドキュメントは触らない(下の保守方針のとおり、ソースを見れば分かる事実を書き写すための更新はしない)。
 - **このファイルの保守方針:** バージョン・ポート番号・マウント先などファイルを見れば分かる揮発性の事実は書き写さず、ソースファイルへの参照に留める。調査で得た料金・無料枠などの外部の事実は、日付と出典をつけて `docs/decisions.md` に書く。

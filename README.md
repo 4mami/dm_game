@@ -9,6 +9,7 @@
 - `docker-compose.yml` — 開発用コンテナ `dev` の 1 サービス。ポート 3000(frontend)と 3001(backend)を公開する。
 - `docker/Dockerfile` — Node.js 26 + Vercel CLI + AWS CLI v2 + GitHub CLI。
 - `.devcontainer/devcontainer.json` — Dev Container 設定。
+- `.claude/` — Claude Code のプロジェクト設定。コードを変更したのにドキュメント(`CLAUDE.md`、`README.md`、`docs/`)を変更していないとき、更新の要否を確認させる Stop フックを置いている(`.claude/hooks/check-docs.sh`)。
 - `frontend/`、`backend/` — 各アプリの置き場所(コンテナ内では `/workspace/frontend`、`/workspace/backend`)。
 - `cfn/` — CloudFormation テンプレート。Hono が生成する CDK(Lambda 関数とその公開設定)以外の AWS リソースはここで管理する。現在の `template.yml` は課金されないダミーリソースだけを持つ雛形。
 
